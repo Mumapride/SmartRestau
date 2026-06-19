@@ -28,7 +28,7 @@ const AppRoutes = () => {
 
       {/* Student */}
       <Route
-        path="/student/dashboard"
+        path="/student/StudentDashboard"
         element={<StudentDashboard />}
       />
 

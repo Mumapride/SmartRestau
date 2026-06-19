@@ -1,10 +1,13 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
-
 const StaffDashboard = () => {
   const navigate = useNavigate();
 
+  const handleLogout = () => {
+    localStorage.removeItem("userInfo");
+    navigate("/");
+  };
 
   // Mock data for the dashboard overview
   const stats = {
@@ -13,44 +16,41 @@ const StaffDashboard = () => {
     invalidScans: 8,
   };
 
-
   const recentActivity = [
     { name: "Sandra Berinyuy", time: "12:15 PM", status: "Success", photo: null },
     { name: "John N.", time: "12:18 PM", status: "Success", photo: null },
     { name: "Mary T.", time: "12:25 PM", status: "Success", photo: null },
   ];
 
-
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col font-sans">
       {/* Header */}
       <header className="bg-[#0b7a42] text-white px-6 py-4 flex justify-between items-center shadow-md sticky top-0 z-50">
-        <div className="flex items-center">
-          <button
-            onClick={() => navigate(-1)}
-            className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors mr-2 text-2xl font-bold"
+        <h2 className="text-xl font-bold tracking-tight">Staff Dashboard</h2>
+
+        <div className="flex items-center gap-3">
+          {/* Profile Header Summary */}
+          <div
+            onClick={() => navigate("/staff/StaffProfile")}
+            className="flex items-center gap-3 cursor-pointer hover:bg-white/10 p-1 pr-3 rounded-full transition-all border border-white/20"
           >
-            ←
+            <div className="w-8 h-8 rounded-full overflow-hidden border-2 border-white/50">
+              <img src={`https://ui-avatars.com/api/?name=Pride+Muma&background=fff&color=0b7a42&bold=true`} className="w-full h-full object-cover" alt="Profile" />
+            </div>
+            <div className="hidden sm:block text-right">
+              <p className="text-[10px] font-black leading-none uppercase tracking-tighter">Pride Muma</p>
+              <p className="text-[8px] opacity-70 leading-none mt-0.5 tracking-wide">pride@restau.com</p>
+            </div>
+          </div>
+
+          <button
+            onClick={handleLogout}
+            className="px-3 py-1.5 bg-white/10 hover:bg-white/20 rounded-full text-[10px] font-bold uppercase tracking-wide transition-colors"
+          >
+            Logout
           </button>
-          <h2 className="text-xl font-bold tracking-tight">Staff Dashboard</h2>
-        </div>
-
-
-        {/* Profile Header Summary */}
-        <div
-          onClick={() => navigate("/staff/StaffProfile")}
-          className="flex items-center gap-3 cursor-pointer hover:bg-white/10 p-1 pr-3 rounded-full transition-all border border-white/20"
-        >
-          <div className="w-8 h-8 rounded-full overflow-hidden border-2 border-white/50">
-            <img src={`https://ui-avatars.com/api/?name=Pride+Muma&background=fff&color=0b7a42&bold=true`} className="w-full h-full object-cover" alt="Profile" />
-          </div>
-          <div className="hidden sm:block text-right">
-            <p className="text-[10px] font-black leading-none uppercase tracking-tighter">Pride Muma</p>
-            <p className="text-[8px] opacity-70 leading-none mt-0.5 tracking-wide">pride@restau.com</p>
-          </div>
         </div>
       </header>
-
 
       <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-2xl mx-auto w-full space-y-6 sm:space-y-8 text-slate-800">
         {/* Welcome Section */}
@@ -58,7 +58,6 @@ const StaffDashboard = () => {
           <h1 className="text-2xl sm:text-3xl font-black text-gray-900 leading-none">Welcome, Staff!</h1>
           <p className="text-sm text-gray-500 mt-2 font-medium italic">Here's an overview of today's activity.</p>
         </div>
-
 
         {/* Main Stats Card */}
         <div className="bg-white p-5 sm:p-6 rounded-[2rem] sm:rounded-[2.5rem] shadow-sm border border-gray-100 flex items-center gap-4 sm:gap-6 transition-transform hover:scale-[1.01]">
@@ -70,7 +69,6 @@ const StaffDashboard = () => {
             <h1 className="text-5xl font-black text-[#0b7a42]">{stats.mealsServed}</h1>
           </div>
         </div>
-
 
         {/* Stats Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
@@ -84,7 +82,6 @@ const StaffDashboard = () => {
             </div>
           </div>
 
-
           <div className="bg-white p-5 sm:p-6 rounded-[2rem] sm:rounded-[2.5rem] shadow-sm border border-gray-100 text-center flex flex-row sm:flex-col items-center justify-between sm:justify-center">
             <div className="w-12 h-12 bg-red-50 text-red-500 rounded-full flex items-center justify-center text-2xl font-bold mb-3">
               ✕
@@ -95,7 +92,6 @@ const StaffDashboard = () => {
             </div>
           </div>
         </div>
-
 
         {/* Action Button: Scan */}
         <div
@@ -116,7 +112,6 @@ const StaffDashboard = () => {
           {/* Decorative background circle */}
           <div className="absolute -right-10 -bottom-10 w-40 h-40 bg-white/5 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
         </div>
-
 
         {/* Recent Activity Section */}
         <div className="space-y-4 pb-12">
@@ -155,6 +150,5 @@ const StaffDashboard = () => {
     </div>
   );
 };
-
 
 export default StaffDashboard;

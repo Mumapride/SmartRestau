@@ -43,7 +43,7 @@ const Login = () => {
 
       // Redirect based on role
       if (data.role === "student") {
-        window.location.href = "/student/dashboard";
+        window.location.href = "/Student/StudentDashboard";
       } else if (data.role === "staff") {
         window.location.href = "/Staff/StaffDashboard";
       } else if (data.role === "admin") {
